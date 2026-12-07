@@ -14,7 +14,7 @@
     <aside id="sidebar" class="sidebar hidden">
         <div class="sidebar-header">
             <h2>GLUOS Analistas</h2>
-            <button id="close-sidebar-btn" class="btn-icon">×</button>
+            <button id="close-sidebar-btn" class="btn-icon">&times;</button>
         </div>
         <div class="sidebar-nav">
             <a href="#" data-target="dashboard" class="nav-link active">🏠 Dashboard</a>
@@ -62,7 +62,7 @@
                                 <option value="Maysa" style="color: black;">Maysa</option>
                                 <option value="Marcella" style="color: black;">Marcella</option>
                                 <option value="Lúcia" style="color: black;">Lúcia</option>
-                                <option value="Andre" style="color: black;">Andre</option>
+                                <option value="Fagner" style="color: black;">Fagner</option>
                                 <option value="Matheus" style="color: black;">Matheus</option>
                                 <option value="Admin" style="color: black;">Admin</option>
                             </select>
@@ -332,7 +332,7 @@
         </div>
     </div>
 
-    <!-- Tela de Pesquisa -->
+<!-- Tela de Pesquisa -->
     <div id="search-screen" class="screen">
         <div class="screen-header">
             <div class="container">
@@ -351,6 +351,9 @@
                     <div class="card__body">
                         <div class="search-tabs">
                             <button type="button" class="tab-btn active" data-tab="process">Por Processo</button>
+                            <button type="button" class="tab-btn" data-tab="ctm">Por CTM</button>
+                            <button type="button" class="tab-btn" data-tab="contributor">Por Contribuinte</button>
+                            <button type="button" class="tab-btn" data-tab="observation">Por Observação</button>
                             <button type="button" class="tab-btn" data-tab="date">Por Data</button>
                             <button type="button" class="tab-btn" data-tab="server">Por Servidor</button>
                         </div>
@@ -359,6 +362,27 @@
                             <div class="form-group">
                                 <label for="search-process" class="form-label">Número do Processo:</label>
                                 <input type="text" id="search-process" class="form-control" placeholder="Digite o número do processo">
+                            </div>
+                        </div>
+
+                        <div id="ctm-search" class="search-tab">
+                            <div class="form-group">
+                                <label for="search-ctm" class="form-label">CTM:</label>
+                                <input type="text" id="search-ctm" class="form-control" placeholder="Digite parte ou o número completo do CTM">
+                            </div>
+                        </div>
+
+                        <div id="contributor-search" class="search-tab">
+                            <div class="form-group">
+                                <label for="search-contributor" class="form-label">Contribuinte:</label>
+                                <input type="text" id="search-contributor" class="form-control" placeholder="Digite parte do nome do contribuinte">
+                            </div>
+                        </div>
+
+                        <div id="observation-search" class="search-tab">
+                            <div class="form-group">
+                                <label for="search-observation" class="form-label">Observação:</label>
+                                <input type="text" id="search-observation" class="form-control" placeholder="Digite palavras-chave contidas na observação">
                             </div>
                         </div>
                         
@@ -605,7 +629,7 @@
                                 <span>📊</span>
                                 Relatório Pessoal
                             </button>
-                            <button id="complete-report-btn" class="btn btn--secondary btn--lg hidden">
+                            <button id="complete-report-btn" class="btn btn--secondary btn--lg">
                                 <span>📈</span>
                                 Relatório Completo
                             </button>
