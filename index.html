@@ -64,6 +64,7 @@
                                 <option value="Lúcia" style="color: black;">Lúcia</option>
                                 <option value="Fagner" style="color: black;">Fagner</option>
                                 <option value="Matheus" style="color: black;">Matheus</option>
+                                <option value="André" style="color: black;">André</option>
                                 <option value="Admin" style="color: black;">Admin</option>
                             </select>
                         </div>
@@ -312,6 +313,14 @@
                         </div>
                         
                         <div class="form-group">
+                            <label for="eiv" class="form-label">EIV:</label>
+                            <select id="eiv" class="form-control">
+                                <option value="Não" selected>Não</option>
+                                <option value="Sim">Sim</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
                             <label for="alvara-situation" class="form-label">Situação do Alvará de Funcionamento/Estudo de Viabilidade:</label>
                             <select id="alvara-situation" class="form-control">
                                 <option value="">-- Selecione --</option>
@@ -401,6 +410,15 @@
                                 </select>
                             </div>
                         </div>
+
+                        <div class="form-group">
+                            <label for="search-eiv" class="form-label">EIV:</label>
+                            <select id="search-eiv" class="form-control">
+                                <option value="">Todos</option>
+                                <option value="Sim">Com EIV (Sim)</option>
+                                <option value="Não">Sem EIV (Não)</option>
+                            </select>
+                        </div>
                         
                         <button type="button" id="search-submit" class="btn btn--primary">
                             <span id="search-btn-text">Pesquisar</span>
@@ -425,6 +443,7 @@
                                     <th>CTM</th>
                                     <th>Prazo</th>
                                     <th>Observação</th>
+                                    <th>EIV</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
@@ -513,6 +532,7 @@
                                     <th>CTM</th>
                                     <th>Prazo</th>
                                     <th>Observação</th>
+                                    <th>EIV</th>
                                     <th>Ações</th>
                                 </tr>
                             </thead>
@@ -825,6 +845,14 @@
                     </div>
                     
                     <div class="form-group">
+                        <label for="edit-eiv" class="form-label">EIV:</label>
+                        <select id="edit-eiv" class="form-control">
+                            <option value="Não" selected>Não</option>
+                            <option value="Sim">Sim</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
                         <label for="edit-alvara-situation" class="form-label">Situação do Alvará de Funcionamento/Estudo de Viabilidade:</label>
                         <select id="edit-alvara-situation" class="form-control">
                             <option value="">-- Selecione --</option>
@@ -909,11 +937,19 @@
                                           placeholder="Digite suas observações aqui..."></textarea>
                             </div>
 
+                            <div class="form-group">
+                                <label for="multi-prazo" class="form-label">Prazo (em dias):</label>
+                                <input type="number" id="multi-prazo" class="form-control" 
+                                       placeholder="Preenchimento opcional">
+                            </div>
+
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="multi-prazo" class="form-label">Prazo (em dias):</label>
-                                    <input type="number" id="multi-prazo" class="form-control" 
-                                           placeholder="Preenchimento opcional">
+                                    <label for="multi-eiv" class="form-label">EIV:</label>
+                                    <select id="multi-eiv" class="form-control">
+                                        <option value="Não" selected>Não</option>
+                                        <option value="Sim">Sim</option>
+                                    </select>
                                 </div>
 
                                 <div class="form-group">

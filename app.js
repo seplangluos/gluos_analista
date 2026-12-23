@@ -58,6 +58,7 @@ const USER_EMAIL_MAPPING = {
   "Lúcia": "lucia@hotmail.com",
   "Fagner": "fagner@hotmail.com",
   "Matheus": "matheusamanciocosta@hotmail.com",
+  "André": "andre@hotmail.com",
   "Admin": "seplan.gluos@valadares.mg.gov.br"
 
 
@@ -75,7 +76,7 @@ function emailToUsername(email) {
 
 // Dados da aplicação
 const GLUOS_DATA = {
-  usuarios: ["Juliana", "Rogério", "Gabriella", "Renata", "Ana Luiza", "Maysa", "Marcella", "Lúcia", "Fagner", "Matheus", "Admin"],
+  usuarios: ["Juliana", "Rogério", "Gabriella", "Renata", "Ana Luiza", "Maysa", "Marcella", "Lúcia", "Fagner", "Matheus", "André", "Admin"],
   assuntos: [
     {id: 1, texto: "Deferimento de Processo"},
     {id: 2, texto: "Notificação de processo"},
@@ -465,6 +466,7 @@ async function handleNewEntry(e) {
     ctm: document.getElementById('ctm').value.trim(),
     observation: document.getElementById('observation').value.trim(),
     prazo: document.getElementById('prazo')?.value.trim() || '',
+    eiv: document.getElementById('eiv')?.value || 'Não',
     alvaraSituation: document.getElementById('alvara-situation').value.trim(),
     server: currentUser,
     date: now.toLocaleDateString('pt-BR'),
@@ -484,6 +486,8 @@ async function handleNewEntry(e) {
     }
     form.reset();
     document.getElementById('subject-number').value = '';
+    const eivSelect = document.getElementById('eiv');
+    if (eivSelect) eivSelect.value = 'Não';
     showSuccessModal('Entrada salva com sucesso!');
   } catch (error) {
     alert('Erro ao salvar entrada. Tente novamente.');
@@ -609,6 +613,13 @@ function createBulkProcessForm(processNumber) {
                            placeholder="Prazo opcional">
                 </div>
                 <div class="form-group">
+                    <label for="bulk-eiv-${processNumber}">EIV:</label>
+                    <select id="bulk-eiv-${processNumber}" class="form-control">
+                        <option value="Não" selected>Não</option>
+                        <option value="Sim">Sim</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label for="bulk-alvara-situation-${processNumber}">Situação do Alvará de Funcionamento:</label>
                     <select id="bulk-alvara-situation-${processNumber}" class="form-control">
                         <option value="">Selecione uma situação...</option>
@@ -726,6 +737,7 @@ async function handleSaveAllBulkEntries() {
                 ctm: form.querySelector(`#bulk-ctm-${processNumber}`)?.value.trim() || '',
                 observation: form.querySelector(`#bulk-observation-${processNumber}`)?.value.trim() || '',
                 prazo: form.querySelector(`#bulk-prazo-${processNumber}`)?.value.trim() || '',
+                eiv: form.querySelector(`#bulk-eiv-${processNumber}`)?.value || 'Não',
                 alvaraSituation: form.querySelector(`#bulk-alvara-situation-${processNumber}`)?.value.trim() || '',
                 server: currentUser,
                 date: now.toLocaleDateString('pt-BR'),
@@ -884,6 +896,7 @@ async function handleMultiSubjectSubmit(e) {
     const ctm = document.getElementById('multi-ctm').value.trim();
     const observation = document.getElementById('multi-observation').value.trim();
     const prazo = document.getElementById('multi-prazo')?.value.trim() || '';
+    const eiv = document.getElementById('multi-eiv')?.value || 'Não';
     const alvaraSituation = document.getElementById('multi-alvara-situation').value.trim();
 
     if (!processNumber) return alert('Por favor, informe o número do processo.');
@@ -915,6 +928,7 @@ async function handleMultiSubjectSubmit(e) {
                 ctm: ctm,
                 observation: observation,
                 prazo: prazo,
+                eiv: eiv,
                 alvaraSituation: alvaraSituation,
                 server: currentUser,
                 date: now.toLocaleDateString('pt-BR'),
@@ -933,6 +947,8 @@ async function handleMultiSubjectSubmit(e) {
         }
 
         form.reset();
+        const multiEivSelect = document.getElementById('multi-eiv');
+        if (multiEivSelect) multiEivSelect.value = 'Não';
         for (let i = 1; i <= 5; i++) {
             document.getElementById(`subject${i}-id`).value = '';
         }
@@ -988,6 +1004,7 @@ async function handleSearch() {
     if (!activeTab) return;
     
     const searchBtn = document.getElementById('search-submit');
+    const eivFilter = document.getElementById('search-eiv')?.value || '';
     setButtonLoading(searchBtn, true);
     
     let filteredEntries = [];
@@ -995,37 +1012,49 @@ async function handleSearch() {
     try {
         if (activeTab.id === 'process-search') {
             const processNumber = document.getElementById('search-process').value.trim();
-            if (!processNumber) return alert('Digite o número do processo.');
-            filteredEntries = allEntries.filter(entry => 
-                entry.processNumber && String(entry.processNumber).toLowerCase().includes(processNumber.toLowerCase())
-            );
+            if (!processNumber && !eivFilter) return alert('Digite o número do processo.');
+            filteredEntries = processNumber
+                ? allEntries.filter(entry => entry.processNumber && String(entry.processNumber).toLowerCase().includes(processNumber.toLowerCase()))
+                : [...allEntries];
         } else if (activeTab.id === 'ctm-search') {
             const ctmQuery = document.getElementById('search-ctm').value.trim();
-            if (!ctmQuery) return alert('Digite o CTM para pesquisar.');
-            filteredEntries = allEntries.filter(entry => 
-                entry.ctm && String(entry.ctm).toLowerCase().includes(ctmQuery.toLowerCase())
-            );
+            if (!ctmQuery && !eivFilter) return alert('Digite o CTM para pesquisar.');
+            filteredEntries = ctmQuery
+                ? allEntries.filter(entry => entry.ctm && String(entry.ctm).toLowerCase().includes(ctmQuery.toLowerCase()))
+                : [...allEntries];
         } else if (activeTab.id === 'contributor-search') {
             const contributorQuery = document.getElementById('search-contributor').value.trim();
-            if (!contributorQuery) return alert('Digite o nome do contribuinte.');
-            filteredEntries = allEntries.filter(entry => 
-                entry.contributor && String(entry.contributor).toLowerCase().includes(contributorQuery.toLowerCase())
-            );
+            if (!contributorQuery && !eivFilter) return alert('Digite o nome do contribuinte.');
+            filteredEntries = contributorQuery
+                ? allEntries.filter(entry => entry.contributor && String(entry.contributor).toLowerCase().includes(contributorQuery.toLowerCase()))
+                : [...allEntries];
         } else if (activeTab.id === 'observation-search') {
             const obsQuery = document.getElementById('search-observation').value.trim();
-            if (!obsQuery) return alert('Digite um termo para pesquisar na observação.');
-            filteredEntries = allEntries.filter(entry => 
-                entry.observation && String(entry.observation).toLowerCase().includes(obsQuery.toLowerCase())
-            );
+            if (!obsQuery && !eivFilter) return alert('Digite um termo para pesquisar na observação.');
+            filteredEntries = obsQuery
+                ? allEntries.filter(entry => entry.observation && String(entry.observation).toLowerCase().includes(obsQuery.toLowerCase()))
+                : [...allEntries];
         } else if (activeTab.id === 'date-search') {
             const searchDate = document.getElementById('search-date').value;
-            if (!searchDate) return alert('Selecione uma data.');
-            const targetDate = new Date(searchDate + 'T00:00:00').toLocaleDateString('pt-BR');
-            filteredEntries = allEntries.filter(entry => entry.date === targetDate);
+            if (!searchDate && !eivFilter) return alert('Selecione uma data.');
+            if (searchDate) {
+                const targetDate = new Date(searchDate + 'T00:00:00').toLocaleDateString('pt-BR');
+                filteredEntries = allEntries.filter(entry => entry.date === targetDate);
+            } else {
+                filteredEntries = [...allEntries];
+            }
         } else if (activeTab.id === 'server-search') {
             const serverName = document.getElementById('search-server').value;
-            if (!serverName) return alert('Selecione um servidor.');
-            filteredEntries = allEntries.filter(entry => entry.server === serverName);
+            if (!serverName && !eivFilter) return alert('Selecione um servidor.');
+            filteredEntries = serverName
+                ? allEntries.filter(entry => entry.server === serverName)
+                : [...allEntries];
+        }
+
+        if (eivFilter === 'Sim') {
+            filteredEntries = filteredEntries.filter(entry => entry.eiv === 'Sim');
+        } else if (eivFilter === 'Não') {
+            filteredEntries = filteredEntries.filter(entry => (entry.eiv || 'Não') === 'Não');
         }
         
         displaySearchResults(filteredEntries);
@@ -1046,7 +1075,7 @@ function displaySearchResults(entries) {
     tableBody.innerHTML = '';
     
     if (entries.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="10" class="text-center">Nenhum resultado encontrado.</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="11" class="text-center">Nenhum resultado encontrado.</td></tr>`;
     } else {
         entries.forEach(entry => {
             const row = document.createElement('tr');
@@ -1061,6 +1090,7 @@ function displaySearchResults(entries) {
                 <td>${entry.ctm || '-'}</td>
                 <td>${entry.prazo || '-'}</td>
                 <td class="obs-cell">${entry.observation || '-'}</td>
+                <td>${entry.eiv || 'Não'}</td>
             `;
             tableBody.appendChild(row);
         });
@@ -1091,7 +1121,7 @@ function loadDatabaseTable(entries = null) {
 
     if (entriesToShow.length === 0) {
         const tableBody = document.querySelector('#database-table tbody');
-        if (tableBody) tableBody.innerHTML = `<tr><td colspan="11" class="text-center">Nenhum registro encontrado.</td></tr>`;
+        if (tableBody) tableBody.innerHTML = `<tr><td colspan="12" class="text-center">Nenhum registro encontrado.</td></tr>`;
         hidePaginationControls();
         return;
     }
@@ -1162,6 +1192,7 @@ function displayCurrentPage() {
             <td>${entry.ctm || '-'}</td>
             <td>${entry.prazo || '-'}</td>
             <td title="${entry.observation || '-'}">${truncateText(entry.observation || '-', 40)}</td>
+            <td>${entry.eiv || 'Não'}</td>
             <td>${actionsHtml}</td>
         `;
         tableBody.appendChild(row);
@@ -1986,6 +2017,7 @@ function showEditModal(entry) {
     document.getElementById('edit-ctm').value = entry.ctm || '';
     document.getElementById('edit-observation').value = entry.observation || '';
     document.getElementById('edit-prazo').value = entry.prazo || '';
+    document.getElementById('edit-eiv').value = entry.eiv || 'Não';
     document.getElementById('edit-alvara-situation').value = entry.alvaraSituation || '';
     if (modal) modal.classList.remove('hidden');
 }
@@ -2010,6 +2042,7 @@ async function handleEditEntry(e) {
         ctm: document.getElementById('edit-ctm').value.trim(),
         observation: document.getElementById('edit-observation').value.trim(),
         prazo: document.getElementById('edit-prazo').value.trim(),
+        eiv: document.getElementById('edit-eiv')?.value || 'Não',
         alvaraSituation: document.getElementById('edit-alvara-situation').value.trim()
     };
     
